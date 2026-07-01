@@ -1,0 +1,33 @@
+[project]
+name = "pmscanner"
+version = "0.1.0"
+description = "Prediction market reasoning scanner: watches Polymarket markets, detects price moves, and synthesizes likely catalysts from news and comment threads."
+requires-python = ">=3.11"
+dependencies = [
+  "httpx>=0.27",
+  "anthropic>=0.40",
+  "pyyaml>=6.0",
+  "pydantic>=2.6",
+  "python-dotenv>=1.0",
+  "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-asyncio>=0.24",
+  "respx>=0.21",
+]
+
+[project.scripts]
+pmscanner = "pmscanner.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["pmscanner*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

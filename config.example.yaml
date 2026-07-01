@@ -1,0 +1,51 @@
+# Copy this file to config.yaml and adjust as needed.
+# Secrets (ANTHROPIC_API_KEY) go in .env, not here.
+
+database:
+  path: "pmscanner.db"
+
+watchlist:
+  # Gamma event tag slugs to watch. A market qualifies if its parent event
+  # carries any of these tags AND clears the volume/liquidity floor below.
+  tags:
+    - politics
+    - crypto
+    - crypto-prices
+  min_volume_24hr: 50000
+  min_liquidity: 10000
+  # How often to re-poll Gamma for new/closed markets, in seconds.
+  discovery_interval_seconds: 300
+
+pricing:
+  # How often to poll CLOB for each watched market's price, in seconds.
+  poll_interval_seconds: 120
+
+move_detection:
+  # Rolling window used for the z-score rule.
+  zscore_window_minutes: 180
+  zscore_threshold: 3.0
+  # Absolute-delta rule: fires if price moves by >= abs_delta within abs_delta_window_minutes.
+  abs_delta: 0.08
+  abs_delta_window_minutes: 60
+  # A burst of moves is treated as one event once price stabilizes for this long.
+  stabilize_minutes: 10
+  # After emitting an event for a market, ignore new triggers for this long.
+  cooldown_minutes: 30
+
+evidence:
+  news:
+    # Look back this far before move start, and forward this far after, for GDELT search.
+    lookback_hours: 2
+    lookforward_hours: 2
+    max_records: 20
+  comments:
+    lookback_hours: 6
+    lookforward_hours: 2
+    max_records: 30
+
+synthesis:
+  anthropic_model: "claude-opus-4-8"
+  max_retries: 2
+  max_tokens: 1024
+
+evidence_concurrency: 4
